@@ -16,11 +16,10 @@ DEFAULTS: dict[str, Any] = {"debug": False, "workers": 2, "region": "us-east-1"}
 def load_config(raw: str) -> dict[str, Any]:
     """Parse an untrusted YAML document into a config dict.
 
-    VULNERABLE: ``yaml.load`` without an explicit safe loader falls back to
-    ``FullLoader`` on PyYAML 5.3.1, which resolves ``!!python/*`` tags and is
-    exploitable for arbitrary code execution (CVE-2020-14343).
+    Uses ``yaml.safe_load`` so only plain YAML types are constructed;
+    ``!!python/*`` tags are rejected (fix for CVE-2020-14343).
     """
-    data = yaml.load(raw)  # noqa: S506 - intentionally unsafe for the demo
+    data = yaml.safe_load(raw)
     if data is None:
         return {}
     if not isinstance(data, dict):

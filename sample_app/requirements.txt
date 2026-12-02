@@ -1,5 +1,5 @@
 # Runtime dependencies
-PyYAML==5.3.1        # parses user-supplied config documents (see app.py)
+PyYAML==6.0.2        # parses user-supplied config documents (see app.py); >=5.4 fixes CVE-2020-14343
 urllib3==1.26.4      # vendored for a future HTTP client; NOT imported anywhere yet
 
 # Dev / test only — never shipped in the runtime image

@@ -29,10 +29,6 @@ def test_get_setting_falls_back_to_default():
     assert get_setting("{}", "region") == DEFAULTS["region"]
 
 
-@pytest.mark.xfail(
-    reason="CVE-2020-14343: unsafe yaml.load resolves python/* tags. Remove this marker once patched.",
-    strict=False,
-)
 def test_load_config_refuses_python_tags():
     """Security regression test: arbitrary Python objects must never be constructed."""
     with pytest.raises(yaml.YAMLError):
