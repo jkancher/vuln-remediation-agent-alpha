@@ -1,0 +1,51 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2026-12-01T09:00:00Z",
+  "ArtifactName": "sample_app",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "sample_app/requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2020-14343",
+          "PkgName": "PyYAML",
+          "InstalledVersion": "5.3.1",
+          "FixedVersion": "5.4",
+          "Severity": "CRITICAL",
+          "Title": "PyYAML: incomplete fix for CVE-2020-1747",
+          "Description": "A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2020-14343",
+          "CweIDs": ["CWE-20"],
+          "CVSS": { "nvd": { "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "V3Score": 9.8 } }
+        },
+        {
+          "VulnerabilityID": "CVE-2023-43804",
+          "PkgName": "urllib3",
+          "InstalledVersion": "1.26.4",
+          "FixedVersion": "1.26.17, 2.0.6",
+          "Severity": "HIGH",
+          "Title": "urllib3: Cookie request header isn't stripped during cross-origin redirects",
+          "Description": "urllib3 doesn't treat the Cookie HTTP header special or provide any helpers for managing cookies over HTTP. Users who set a Cookie header and follow cross-origin redirects may leak the cookie to the redirect target.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-43804",
+          "CweIDs": ["CWE-200"],
+          "CVSS": { "nvd": { "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H", "V3Score": 8.1 } }
+        },
+        {
+          "VulnerabilityID": "CVE-2022-42969",
+          "PkgName": "py",
+          "InstalledVersion": "1.10.0",
+          "FixedVersion": "",
+          "Severity": "MEDIUM",
+          "Title": "py (transitive dependency of pytest 6.2.4): ReDoS in py.path.svnwc via crafted Subversion repository info",
+          "Description": "The py library through 1.11.0 for Python allows remote attackers to conduct a ReDoS (Regular expression Denial of Service) attack via a Subversion repository with crafted info data, because the InfoSvnCommand argument is mishandled. Pulled in by pytest==6.2.4 (dev/test dependency). NOTE: the vendor disputes this.",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-42969",
+          "CweIDs": ["CWE-1333"],
+          "CVSS": { "nvd": { "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H", "V3Score": 7.5 } }
+        }
+      ]
+    }
+  ]
+}

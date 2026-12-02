@@ -1,0 +1,10 @@
+# Agent runtime (Python >= 3.10)
+claude-agent-sdk>=0.2.189
+httpx>=0.27
+
+# Test runner for the agent's own tests and the sample app's tests
+pytest>=8.0
+
+# The sample app's runtime dependency, pinned to the VULNERABLE version on purpose
+# so the agent has a real finding to remediate. The agent upgrades it in the venv.
+PyYAML==5.3.1

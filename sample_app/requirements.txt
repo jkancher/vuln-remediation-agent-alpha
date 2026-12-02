@@ -1,0 +1,6 @@
+# Runtime dependencies
+PyYAML==5.3.1        # parses user-supplied config documents (see app.py)
+urllib3==1.26.4      # vendored for a future HTTP client; NOT imported anywhere yet
+
+# Dev / test only — never shipped in the runtime image
+pytest==6.2.4
