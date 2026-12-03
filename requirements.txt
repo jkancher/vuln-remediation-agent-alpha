@@ -2,6 +2,9 @@
 claude-agent-sdk>=0.2.189
 httpx>=0.27
 
+# Web UI (streamlit run ui.py)
+streamlit>=1.40
+
 # Test runner for the agent's own tests and the sample app's tests
 pytest>=8.0
 
