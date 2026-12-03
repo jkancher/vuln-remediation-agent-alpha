@@ -20,13 +20,22 @@ Security scanners flag every vulnerable package version, even when your code nev
 
 ## See the Streamlit dashboard
 
-After downloading the project (Python 3.10 or newer):
+You need **Python 3.10 or newer** and Git. Check with `python3 --version`. The Python built into macOS is often 3.9, so install a newer one from [python.org](https://www.python.org/downloads/) and use its command (for example `python3.12`) to create the environment.
+
+Download the project:
+
+```bash
+git clone https://github.com/jkancher/vuln-remediation-agent-alpha.git
+cd vuln-remediation-agent-alpha
+```
+
+Install and run:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run streamlit_app.py    # read-only demo: no login, no API key, no cost
-streamlit run ui.py               # live agent: needs a Claude login or API key
+streamlit run ui.py --server.address localhost    # live agent: needs a Claude login or API key
 ```
 
 ## How you use it
@@ -36,7 +45,7 @@ Every state-changing action (`Edit`, `Write`, `Bash`) needs **human approval** b
 | Mode | Command | Human-in-the-loop |
 |---|---|---|
 | **CLI** | `python agent.py --scan path/to/scan.json --repo path/to/repo` | y / n / reason prompt for every edit and command |
-| **Web UI** | `streamlit run ui.py` | agent works in a sandbox copy; you review diffs, then click **Approve & Apply Patch** |
+| **Web UI** | `streamlit run ui.py --server.address localhost` | agent works in a sandbox copy; you review diffs, then click **Approve & Apply Patch** |
 | **CI / scripts** | `python agent.py --auto-approve ...` or `await run_triage(...)` | strict policy instead of a person (see below) |
 
 > **Why it matters:** scanners flag every vulnerable *version*, but most of those findings can't actually be exploited in your app. In the bundled demo, Trivy reports 3 findings (1 critical, 1 high, 1 medium) and the agent shows that only **one** of them can be exploited.
@@ -163,8 +172,10 @@ Choosing `r` sends your reason back to the agent (e.g. *"pin to 6.0.2, not 5.4"*
 ### Mode 2 · Web UI (upload)
 
 ```bash
-streamlit run ui.py
+streamlit run ui.py --server.address localhost
 ```
+
+> Always keep `--server.address localhost`. Without it, Streamlit also accepts connections from other devices on your network, and anyone who connects could use your Claude login and run code on your computer.
 
 1. **Scan report:** drag & drop a `.json` / `.sarif` file, or tick *Use built-in sample Trivy scan*.
 2. **Codebase:** type a local path (default `sample_app`) or drag & drop a `.zip`.

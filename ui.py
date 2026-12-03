@@ -1,6 +1,6 @@
 """Streamlit front-end for the Vulnerability Triage & Remediation Agent.
 
-    streamlit run ui.py
+    streamlit run ui.py --server.address localhost
 
 Upload (or pick) a scan report, point at a codebase (local path or .zip), and watch the
 agent work. It runs against a throwaway *sandbox copy* of your code, so nothing in your real
