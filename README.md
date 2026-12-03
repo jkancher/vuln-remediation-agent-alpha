@@ -203,7 +203,7 @@ There's no human to ask, so a policy decides instead:
 
 `tests/test_app.py` includes a security regression test (`test_load_config_refuses_python_tags`) marked `xfail` until the vulnerability is fixed. Once it's patched, the agent removes the marker, so the test becomes a permanent guard.
 
-A real, human-approved run is saved on the `demo-remediated` branch (`git diff main demo-remediated`). To reset the demo after your own run: `git checkout -- sample_app tests && pip install PyYAML==5.3.1`.
+A real, human-approved run is saved on the `demo-remediated` branch (`git show origin/demo-remediated`). To reset the demo after your own run: `git checkout -- sample_app tests && pip install PyYAML==5.3.1`.
 
 ---
 
